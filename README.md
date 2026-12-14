@@ -2,6 +2,8 @@
 
 API REST de gestión de inventario con autenticación JWT, control de acceso por roles y auditoría de cada movimiento de stock.
 
+[![CI](https://github.com/irvingVlad/inventory-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/irvingVlad/inventory-management-system/actions/workflows/ci.yml)
+
 ## Stack
 - Java 21, Spring Boot 4, Spring Security, Spring Data JPA
 - PostgreSQL 16 (Docker Compose)
@@ -42,7 +44,7 @@ La API corre en `http://localhost:8081`. Al arrancar se crea el usuario `admin` 
 ## Limitaciones conocidas
 - Los errores 403/404 de rutas usan el formato por defecto de Spring, no el de `ApiError`.
 - Falta frontend (en desarrollo con React + TypeScript).
-- Falta una prueba de integración que corra sin base de datos local.
+- Las pruebas requieren PostgreSQL (en CI se usa un contenedor; en local, `docker compose up -d`).
 
 ## Autor
 Irving Vladimir Pérez Javier, [LinkedIn](https://www.linkedin.com/in/irving-vladimir-perez-javier-593a3972) · [GitHub](https://github.com/irvingVlad)
