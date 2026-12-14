@@ -65,20 +65,6 @@ public class ProductoService {
         return productoRepository.save(productoExistente);
     }
 
-    public Producto ajustarStock(Long id, int cantidad) {
-        Producto producto = buscarPorId(id);
-        int nuevoStock = producto.getCantidadStock() + cantidad;
-
-        if (nuevoStock < 0) {
-            throw new IllegalArgumentException(
-                    "No hay suficiente stock. Stock actual: " + producto.getCantidadStock()
-                            + ", se intentó descontar: " + Math.abs(cantidad));
-        }
-
-        producto.setCantidadStock(nuevoStock);
-        return productoRepository.save(producto);
-    }
-
     public void eliminar(Long id) {
         Producto producto = buscarPorId(id);
         productoRepository.delete(producto);

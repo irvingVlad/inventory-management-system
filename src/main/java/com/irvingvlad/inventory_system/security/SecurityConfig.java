@@ -32,22 +32,20 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
-                // Rutas públicas: login y registro
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/error").permitAll()
 
-                // Lectura: cualquier usuario autenticado (ADMIN o EMPLEADO)
+                // Lectura: cualquier usuario autenticado
                 .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
 
-                // Ajustar stock: ADMIN y EMPLEADO
-                .requestMatchers(HttpMethod.PATCH, "/api/productos/*/stock").hasAnyRole("ADMIN", "EMPLEADO")
+                // Registrar movimientos: ADMIN y EMPLEADO (va ANTES de la regla general de POST)
+                .requestMatchers(HttpMethod.POST, "/api/productos/*/movimientos").hasAnyRole("ADMIN", "EMPLEADO")
 
                 // Crear, editar y borrar: solo ADMIN
                 .requestMatchers(HttpMethod.POST, "/api/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
 
-                // Cualquier otra ruta exige estar autenticado
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

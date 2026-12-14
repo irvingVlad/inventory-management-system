@@ -51,11 +51,6 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.actualizar(id, producto));
     }
 
-    @PatchMapping("/{id}/stock")
-    public ResponseEntity<Producto> ajustarStock(@PathVariable Long id, @RequestParam int cantidad) {
-        return ResponseEntity.ok(productoService.ajustarStock(id, cantidad));
-    }
-
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         productoService.eliminar(id);
