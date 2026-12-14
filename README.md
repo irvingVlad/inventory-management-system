@@ -1,0 +1,49 @@
+# Inventory Management System
+
+API REST de gestión de inventario con autenticación JWT, control de acceso por roles y auditoría de cada movimiento de stock.
+
+## Stack
+- Java 21, Spring Boot 4, Spring Security, Spring Data JPA
+- PostgreSQL 16 (Docker Compose)
+- JWT (jjwt) + BCrypt
+- Maven, Lombok
+
+## Funcionalidades
+- Registro y login con JWT (sesiones stateless)
+- Roles `ADMIN` y `EMPLEADO`
+- CRUD de categorías y productos
+- Movimientos de inventario (ENTRADA / SALIDA) con historial: stock anterior, stock resultante, motivo, usuario y fecha
+- Manejo global de errores con respuestas JSON consistentes
+
+## Cómo ejecutarlo
+```bash
+docker compose up -d
+cp .env.example .env        # y completa JWT_SECRET y ADMIN_PASSWORD
+./mvnw spring-boot:run
+```
+La API corre en `http://localhost:8081`. Al arrancar se crea el usuario `admin` con la contraseña de `ADMIN_PASSWORD`.
+
+## Endpoints principales
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | `/api/auth/register` | Público |
+| POST | `/api/auth/login` | Público |
+| GET/POST/PUT/DELETE | `/api/categorias`, `/api/productos` | Según rol |
+| POST | `/api/productos/{id}/movimientos` | ADMIN, EMPLEADO |
+| GET | `/api/productos/{id}/movimientos` | Autenticado |
+
+## Decisiones de seguridad (OWASP Top 10)
+- **A01 Broken Access Control:** reglas por rol en `SecurityConfig`; un EMPLEADO no puede borrar productos (responde 403).
+- **A02 Cryptographic Failures:** contraseñas con BCrypt; el secreto JWT y la contraseña del admin vienen de variables de entorno, nunca del repositorio.
+- **A03 Injection:** acceso a datos solo con JPA/consultas parametrizadas; entradas validadas con Bean Validation en los DTO.
+- **A07 Authentication Failures:** JWT firmado con HMAC, sin sesiones en servidor.
+- **Integridad de datos:** las salidas de stock usan bloqueo pesimista (`SELECT ... FOR UPDATE`) dentro de una transacción, para que dos peticiones simultáneas no dejen el stock en negativo.
+
+## Limitaciones conocidas
+- Los errores 403/404 de rutas usan el formato por defecto de Spring, no el de `ApiError`.
+- Falta frontend (en desarrollo con React + TypeScript).
+- Falta una prueba de integración que corra sin base de datos local.
+
+## Autor
+Irving Vladimir Pérez Javier, [LinkedIn](https://www.linkedin.com/in/irving-vladimir-perez-javier-593a3972) · [GitHub](https://github.com/irvingVlad)
+
