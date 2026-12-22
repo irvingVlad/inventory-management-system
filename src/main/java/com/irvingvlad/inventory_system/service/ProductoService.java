@@ -41,6 +41,9 @@ public class ProductoService {
     }
 
     public Producto crear(Producto producto) {
+        // Nunca aceptar un id del cliente: con id existente, save() sobrescribiria otro producto
+        producto.setId(null);
+
         Categoria categoria = categoriaService.buscarPorId(producto.getCategoria().getId());
         producto.setCategoria(categoria);
 
