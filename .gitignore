@@ -33,3 +33,8 @@ build/
 .vscode/
 
 .env
+# Reportes crudos de ZAP (pueden contener tokens y datos locales)
+security/*.html
+security/*.json
+security/*.xml
+security/*.log
