@@ -17,6 +17,9 @@ API REST de gestión de inventario con autenticación JWT, control de acceso por
 - Movimientos de inventario (ENTRADA / SALIDA) con historial: stock anterior, stock resultante, motivo, usuario y fecha
 - Manejo global de errores con respuestas JSON consistentes
 
+## Frontend
+Interfaz en React + TypeScript que consume esta API: [inventory-frontend](https://github.com/irvingVlad/inventory-frontend).
+
 ## Cómo ejecutarlo
 ```bash
 docker compose up -d
@@ -43,7 +46,7 @@ La API corre en `http://localhost:8081`. Al arrancar se crea el usuario `admin` 
 
 ## Limitaciones conocidas
 - Los errores 403/404 de rutas usan el formato por defecto de Spring, no el de `ApiError`.
-- Falta frontend (en desarrollo con React + TypeScript).
+- Los formularios para crear y editar productos y categorías aún no existen en el frontend (solo vía API).
 - Las pruebas requieren PostgreSQL (en CI se usa un contenedor; en local, `docker compose up -d`).
 
 ## Autor
